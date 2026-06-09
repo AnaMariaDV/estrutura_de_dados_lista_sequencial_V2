@@ -6,26 +6,23 @@
 #include <time.h>
 
 typedef struct {
-    char nome[50];   // até 49 caracteres + '\0'
-    int  rg;         // RG de 9 dígitos
+    char nome[50];   // ate 49 caracteres + '\0'
+    int  rg;         // RG de 9 digitos
 } Item;
 
-
 typedef struct {
-    Item *itens;      
-    int   tamanho;    
-    int   capacidade; 
+    Item *itens;
+    int   tamanho;
+    int   capacidade;
 } Lista;
 
 typedef struct {
-    long comparacoes;   
-    long movimentacoes; 
+    long comparacoes;
+    long movimentacoes;
 } Metricas;
-
 
 void iniciarMetricas(void);
 Metricas obterMetricas(void);
-
 
 void iniciarTempo(void);
 double obterTempoSegundos(void);
@@ -46,7 +43,16 @@ void removerFim(Lista *L);
 void removerPosicao(Lista *L, int pos);
 
 void buscarPorRG(Lista *L, int rg);
+void buscarBinariaPorRG(Lista *L, int rg);
+
 void imprimirLista(Lista *L);
+
+void ordenarSelecao(Lista *L);
+void ordenarInsercao(Lista *L);
+void ordenarBolha(Lista *L);
+void ordenarShell(Lista *L);
+void ordenarQuick(Lista *L);
+void ordenarMerge(Lista *L);
 
 void salvarLista(Lista *L, const char *filename);
 void lerLista(Lista *L, const char *filename);
